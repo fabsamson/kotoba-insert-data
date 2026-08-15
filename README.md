@@ -2,7 +2,7 @@
 
 This repository builds the offline, English-language dictionary snapshots used by the [Kotoba Insert](https://github.com/fabsamson/Kotoba-Insert) Obsidian plugin.
 
-It downloads the regular English JMdict-for-Yomitan archive, normalizes the approved V1 fields, and publishes one compressed JSON snapshot with verifiable provenance. It does not include example sentences, KANJIDIC data, deinflection data, or per-kanji furigana alignment.
+It downloads the regular English JMdict-for-Yomitan archive and the JmdictFurigana alignment archive, normalizes the approved fields, and publishes one compressed JSON snapshot with verifiable provenance. It does not include example sentences, KANJIDIC data, or deinflection data.
 
 ## Licence
 
@@ -17,7 +17,7 @@ The release contains:
 - `kotoba-dictionary.sha256` — integrity checksum for the compressed asset.
 - `NOTICE.md` and `LICENSE` — required attribution and data licence material.
 
-The snapshot preserves written forms, readings, priority tags, English definitions, part of speech, alternate forms, cross-references, antonyms, field tags, usage tags, and sense notes. Absent data remains absent; the build never invents a value.
+The snapshot preserves written forms, readings, priority tags, English definitions, part of speech, alternate forms, cross-references, antonyms, field tags, usage tags, sense notes, and verified per-segment furigana alignment. Alignment is included only when a JmdictFurigana record exactly matches both the written form and reading and its segments reconstruct both values. Absent data remains absent; the build never invents a value.
 
 ## Local development
 
@@ -25,7 +25,7 @@ The snapshot preserves written forms, readings, priority tags, English definitio
 npm install
 npm run check
 npm test
-npm run build:dictionary -- --source-url https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/JMdict_english.zip
+npm run build:dictionary -- --source-url https://github.com/yomidevs/jmdict-yomitan/releases/latest/download/JMdict_english.zip --furigana-source-url https://github.com/Doublevil/JmdictFurigana/releases/latest/download/JmdictFurigana.json.zip
 ```
 
 The build writes release-ready files to `dist/`. GitHub Actions runs the same build monthly and can be started manually.

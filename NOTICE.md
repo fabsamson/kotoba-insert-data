@@ -6,4 +6,9 @@ Kotoba Insert dictionary snapshots are derived from the regular English JMdict-f
 - EDRDG licence statement: https://www.edrdg.org/edrdg/licence.html
 - Upstream distribution: https://github.com/yomidevs/jmdict-yomitan
 
-Snapshots are distributed under CC BY-SA 4.0. Each release includes a metadata file recording the upstream URL, content checksum, source revision when available, and build timestamp.
+Verified per-segment furigana alignment is derived from JmdictFurigana by Doublevil. The release archive is used only when its record exactly matches a JMdict-for-Yomitan written form and reading.
+
+- JmdictFurigana project: https://github.com/Doublevil/JmdictFurigana
+- JmdictFurigana data licence: CC BY-SA 4.0
+
+Snapshots are distributed under CC BY-SA 4.0. Each release includes a metadata file recording both upstream URLs, content checksums, and build timestamp.
