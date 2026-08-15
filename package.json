@@ -1,0 +1,25 @@
+{
+  "name": "kotoba-insert-data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible JMdict-derived dictionary snapshots for Kotoba Insert.",
+  "scripts": {
+    "build:dictionary": "tsx src/build.ts",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}
