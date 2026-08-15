@@ -57,7 +57,7 @@ describe("parseYomitanArchive", () => {
 			written: "example",
 			reading: "example",
 			priority: ["specified as common by JMdict editors", "common loanword", "ranked between the top 3,000 and 4,000 words"],
-			commonness: ["specified as common by JMdict editors", "common loanword"],
+			commonness: ["spec", "gai", "news4k"],
 			newsFrequencyBand: 4,
 		}]);
 	});

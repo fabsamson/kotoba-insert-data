@@ -97,9 +97,7 @@ function buildEntry(id: string, group: RawTerm[], tags: Map<string, TagDefinitio
 
 function toForm(term: RawTerm, tags: Map<string, TagDefinition>): DictionaryForm {
 	const frequentTags = term.termTags.filter((tag) => tagCategory(tags, tag) === "frequent");
-	const commonness = frequentTags
-		.filter((tag) => tag === "spec" || tag === "gai")
-		.map((tag) => tagLabel(tags, tag));
+	const commonness = frequentTags.filter(isCommonnessTag);
 	const newsFrequencyBand = findNewsFrequencyBand(frequentTags);
 	return {
 		written: term.expression,
@@ -230,6 +228,10 @@ function findNewsFrequencyBand(tags: string[]): number | null {
 		return match ? [Number(match[1])] : [];
 	});
 	return bands.length > 0 ? Math.min(...bands) : null;
+}
+
+function isCommonnessTag(tag: string): boolean {
+	return tag === "spec" || tag === "gai" || /^news\d+k$/.test(tag);
 }
 
 function isSenseNumber(tag: string): boolean {
