@@ -7,5 +7,3 @@ Kotoba Insert dictionary snapshots are derived from the regular English JMdict-f
 - Upstream distribution: https://github.com/yomidevs/jmdict-yomitan
 
 Snapshots are distributed under CC BY-SA 4.0. Each release includes a metadata file recording the upstream URL, content checksum, source revision when available, and build timestamp.
-
-The TypeScript build code is separately available under the MIT licence in [LICENSE-CODE](LICENSE-CODE).

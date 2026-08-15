@@ -6,7 +6,7 @@ It downloads the regular English JMdict-for-Yomitan archive, normalizes the appr
 
 ## Licence
 
-The generated dictionary data and its metadata are [CC BY-SA 4.0](LICENSE), because they are derived from JMdict. The build code is [MIT](LICENSE-CODE). See [NOTICE.md](NOTICE.md) for attribution.
+The generated dictionary data, metadata, and build code are [CC BY-SA 4.0](LICENSE), because the project is derived from JMdict. See [NOTICE.md](NOTICE.md) for attribution.
 
 ## Snapshot contract
 
