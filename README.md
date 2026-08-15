@@ -19,6 +19,10 @@ The release contains:
 
 The snapshot preserves written forms, readings, priority tags, English definitions, part of speech, alternate forms, cross-references, antonyms, field tags, usage tags, sense notes, and verified per-segment furigana alignment. Alignment is included only when a JmdictFurigana record exactly matches both the written form and reading and its segments reconstruct both values. Absent data remains absent; the build never invents a value.
 
+## Support
+
+If this dictionary project is useful to you, you can support its development through [Buy Me a Coffee](https://buymeacoffee.com/gibbonolive9442).
+
 ## Local development
 
 ```bash
