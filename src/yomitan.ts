@@ -96,12 +96,17 @@ function buildEntry(id: string, group: RawTerm[], tags: Map<string, TagDefinitio
 }
 
 function toForm(term: RawTerm, tags: Map<string, TagDefinition>): DictionaryForm {
+	const frequentTags = term.termTags.filter((tag) => tagCategory(tags, tag) === "frequent");
+	const commonness = frequentTags
+		.filter((tag) => tag === "spec" || tag === "gai")
+		.map((tag) => tagLabel(tags, tag));
+	const newsFrequencyBand = findNewsFrequencyBand(frequentTags);
 	return {
 		written: term.expression,
 		reading: term.reading,
-		priority: uniqueStrings(term.termTags
-			.filter((tag) => tagCategory(tags, tag) === "frequent")
-			.map((tag) => tagLabel(tags, tag))),
+		priority: uniqueStrings(frequentTags.map((tag) => tagLabel(tags, tag))),
+		...(commonness.length > 0 ? { commonness: uniqueStrings(commonness) } : {}),
+		...(newsFrequencyBand !== null ? { newsFrequencyBand } : {}),
 	};
 }
 
@@ -217,6 +222,14 @@ function tagCategory(tags: Map<string, TagDefinition>, tag: string): string {
 
 function tagLabel(tags: Map<string, TagDefinition>, tag: string): string {
 	return tags.get(tag)?.note || tag;
+}
+
+function findNewsFrequencyBand(tags: string[]): number | null {
+	const bands = tags.flatMap((tag) => {
+		const match = /^news(\d+)k$/.exec(tag);
+		return match ? [Number(match[1])] : [];
+	});
+	return bands.length > 0 ? Math.min(...bands) : null;
 }
 
 function isSenseNumber(tag: string): boolean {

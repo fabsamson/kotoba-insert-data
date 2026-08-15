@@ -39,4 +39,26 @@ describe("parseYomitanArchive", () => {
 			}],
 		}]);
 	});
+
+	it("extracts commonness tags and a news-frequency band for search ranking", () => {
+		const archive = createFixtureArchive({
+			"tag_bank_1.json": JSON.stringify([
+				["spec", "frequent", -2, "specified as common by JMdict editors", 0],
+				["gai", "frequent", -2, "common loanword", 0],
+				["news4k", "frequent", -2, "ranked between the top 3,000 and 4,000 words", 0],
+			]),
+			"term_bank_1.json": JSON.stringify([
+				["example", "example", "", "", 0, ["definition"], 1, "spec gai news4k"],
+			]),
+		});
+
+		const [entry] = parseYomitanArchive(archive);
+		expect(entry.forms).toEqual([{
+			written: "example",
+			reading: "example",
+			priority: ["specified as common by JMdict editors", "common loanword", "ranked between the top 3,000 and 4,000 words"],
+			commonness: ["specified as common by JMdict editors", "common loanword"],
+			newsFrequencyBand: 4,
+		}]);
+	});
 });
